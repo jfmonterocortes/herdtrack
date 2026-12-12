@@ -38,9 +38,16 @@ router.post("/register", async (req, res) => {
         }
 
         // Require a password with at least 8 characters
-        if (password.length < 8) {
+        if (password.length < 8 || !password.trim()) {
             return res.status(400).json({
-                error: "Password must be at least 8 characters."
+                error: "Password must be at least 8 characters and cannot be only spaces."
+            });
+        }
+
+        //bcrypt only uses the first 72 bytes
+        if (Buffer.byteLength(password, "utf-8") > 72){
+            return res.status(400).json({
+                error: "Password is too long."
             });
         }
 
@@ -104,6 +111,13 @@ router.post("/register", async (req, res) => {
         });
 
     } catch (error) {
+        if (error.code === "P2002"){
+            return res.status(409).json({
+                error: "Email is already registered."
+            });
+        }
+
+
         console.error("Registration error:", error);
 
         return res.status(500).json({
@@ -231,9 +245,9 @@ router.put("/me", authMiddleware, async (req, res) => {
         const userData = {};
 
         if (name !== undefined) {
-            if (typeof name !== "string") {
+            if (typeof name !== "string" || !name.trim()) {
                 return res.status(400).json({
-                    error: "Name must be text."
+                    error: "Name must be non empty text."
                 });
             }
             userData.name = name.trim();
