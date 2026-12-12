@@ -3,13 +3,20 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const prisma = require("../lib/prisma");
 const authMiddleware = require("../middleware/auth");
+const { rateLimit } = require("express-rate-limit");
 
 const router = express.Router();
+
+const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-8", legacyHeaders: false,
+    message: {
+        error: "Too many login attempts. Please try again later."
+    }
+});
 
 // Register a new user and farm
 router.post("/register", async (req, res) => {
     try {
-        const { email, password, farmName } = req.body;
+        const { email, password, farmName } = req.body || {};
 
         // Make sure required fields are provided
         // Check that all required fields are strings
@@ -108,9 +115,9 @@ router.post("/register", async (req, res) => {
 
 
 // Log in an existing user
-router.post("/login", async (req, res) => {
+router.post("/login", loginLimiter, async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
         // Check required fields and types
         if ( typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
