@@ -3,13 +3,20 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const prisma = require("../lib/prisma");
 const authMiddleware = require("../middleware/auth");
+const { rateLimit } = require("express-rate-limit");
 
 const router = express.Router();
+
+const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-8", legacyHeaders: false,
+    message: {
+        error: "Too many login attempts. Please try again later."
+    }
+});
 
 // Register a new user and farm
 router.post("/register", async (req, res) => {
     try {
-        const { email, password, farmName } = req.body;
+        const { email, password, farmName } = req.body || {};
 
         // Make sure required fields are provided
         // Check that all required fields are strings
@@ -31,9 +38,16 @@ router.post("/register", async (req, res) => {
         }
 
         // Require a password with at least 8 characters
-        if (password.length < 8) {
+        if (password.length < 8 || !password.trim()) {
             return res.status(400).json({
-                error: "Password must be at least 8 characters."
+                error: "Password must be at least 8 characters and cannot be only spaces."
+            });
+        }
+
+        //bcrypt only uses the first 72 bytes
+        if (Buffer.byteLength(password, "utf-8") > 72){
+            return res.status(400).json({
+                error: "Password is too long."
             });
         }
 
@@ -97,6 +111,13 @@ router.post("/register", async (req, res) => {
         });
 
     } catch (error) {
+        if (error.code === "P2002"){
+            return res.status(409).json({
+                error: "Email is already registered."
+            });
+        }
+
+
         console.error("Registration error:", error);
 
         return res.status(500).json({
@@ -108,9 +129,9 @@ router.post("/register", async (req, res) => {
 
 
 // Log in an existing user
-router.post("/login", async (req, res) => {
+router.post("/login", loginLimiter, async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
         // Check required fields and types
         if ( typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
@@ -224,9 +245,9 @@ router.put("/me", authMiddleware, async (req, res) => {
         const userData = {};
 
         if (name !== undefined) {
-            if (typeof name !== "string") {
+            if (typeof name !== "string" || !name.trim()) {
                 return res.status(400).json({
-                    error: "Name must be text."
+                    error: "Name must be non empty text."
                 });
             }
             userData.name = name.trim();

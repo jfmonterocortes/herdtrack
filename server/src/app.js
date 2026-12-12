@@ -2,9 +2,11 @@ const express = require("express");
 const weightRoutes = require("./routes/weights");
 const animalRoutes = require("./routes/animals");
 const authRoutes = require("./routes/authRoutes");
+const helmet = require("helmet");
 
 const app = express();
 
+app.use(helmet());
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
