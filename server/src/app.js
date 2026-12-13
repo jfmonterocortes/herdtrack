@@ -9,14 +9,14 @@ const healthEventRoutes = require("./routes/healthEvents");
 const app = express();
 
 app.use(helmet());
-app.use("/api", dashboardRoutes);
-app.use("/api", healthEventRoutes)
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
 
+app.use("/api", dashboardRoutes);
+app.use("/api", healthEventRoutes)
 app.use("/api/auth", authRoutes);
 app.use("/api", animalRoutes);
 app.use("/api", weightRoutes);
