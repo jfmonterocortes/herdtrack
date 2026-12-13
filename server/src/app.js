@@ -15,11 +15,11 @@ app.get("/api/health", (req, res) => {
   res.json({ ok: true });
 });
 
-app.use("/api", dashboardRoutes);
-app.use("/api", healthEventRoutes)
 app.use("/api/auth", authRoutes);
 app.use("/api", animalRoutes);
 app.use("/api", weightRoutes);
+app.use("/api", dashboardRoutes);
+app.use("/api", healthEventRoutes);
 
 
 app.use((req, res) => {
