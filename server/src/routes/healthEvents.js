@@ -350,4 +350,42 @@ router.get("/health-events/upcoming", async (req, res) => {
     }
 });
 
+router.get("/health-events/overdue", async (req, res) => {
+    try {
+        const today = new Date();
+        today.setUTCHours(0, 0, 0, 0);
+
+        const events = await prisma.healthEvent.findMany({
+            where: {
+                animal: {
+                    farmId: req.user.farmId
+                },
+                nextDueDate: {
+                    lt: today
+                }
+            },
+            include: {
+                animal: {
+                    select: {
+                        id: true,
+                        name: true,
+                        tagNumber: true
+                    }
+                }
+            },
+            orderBy: {
+                nextDueDate: "asc"
+            }
+        });
+
+        return res.json(events);
+
+    } catch (error) {
+        console.error("Overdue health events error:", error);
+        return res.status(500).json({
+            error: "Failed to retrieve overdue health events."
+        });
+    }
+});
+
 module.exports = router;
