@@ -13,6 +13,7 @@ import {
 } from 'react-router'
 import AuthPage from './AuthPage'
 import { useAuth } from './auth'
+import DashboardPage from './DashboardPage'
 
 function SignOutButton({ className }) {
   const { logout } = useAuth()
@@ -90,31 +91,6 @@ function GuestLayout() {
   )
 }
 
-function Dashboard() {
-  const { user } = useAuth()
-
-  return (
-    <>
-      <h1>{user.farmName || 'Farm dashboard'}</h1>
-      <p className="intro">{user.email}</p>
-      <div className="row row-cols-1 row-cols-sm-2 g-3 mt-3">
-        <div className="col">
-          <Link className="card card-body dashboard-link h-100" to="/herd">
-            <h2>Herd</h2>
-            <span>Browse animal records</span>
-          </Link>
-        </div>
-        <div className="col">
-          <Link className="card card-body dashboard-link h-100" to="/health">
-            <h2>Health</h2>
-            <span>View herd health events</span>
-          </Link>
-        </div>
-      </div>
-    </>
-  )
-}
-
 function PlaceholderPage({ title, message }) {
   return (
     <>
@@ -159,7 +135,7 @@ export default function App() {
       </Route>
       <Route element={<SignedInLayout />}>
         <Route index element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/herd" element={<HerdPage />} />
         <Route path="/herd/:animalId" element={<AnimalDetailPage />} />
         <Route path="/health" element={<PlaceholderPage title="Health" message="Health events are coming soon." />} />
