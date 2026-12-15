@@ -1,0 +1,12 @@
+{
+  "name": "herdtrack-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Command line app for HerdTrack that uses the HerdTrack API",
+  "bin": {
+    "herdtrack": "herdtrack.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
