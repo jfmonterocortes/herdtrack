@@ -4,11 +4,15 @@ const animalRoutes = require("./routes/animals");
 const authRoutes = require("./routes/authRoutes");
 const dashboardRoutes = require("./routes/dashboard");
 const helmet = require("helmet");
+const cors = require("cors");
 const healthEventRoutes = require("./routes/healthEvents");
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.use(helmet());
+app.use(cors({ origin: process.env.CORS_ORIGIN || "http://localhost:5173" }));
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {

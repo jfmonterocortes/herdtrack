@@ -2,6 +2,13 @@
 
 HerdTrack is a React + Express web app that helps small farms track their herd: animals, weights and health events. Data is stored in PostgreSQL on Azure.
 
+## Live app
+
+- Website: https://proud-plant-06e1d711e.4.azurestaticapps.net
+- API: https://herdtrack-api-g6.azurewebsites.net/api/health
+
+The API runs on Azure App Service (Node 22) and the website on Azure Static Web Apps. The API needs `DATABASE_URL`, `JWT_SECRET` and `CORS_ORIGIN` in its app settings. The website is built with `VITE_API_URL` set to the API address.
+
 ## Team
 
 | Member | Area |

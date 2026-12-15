@@ -20,7 +20,7 @@ export async function apiRequest(path, { token, body, ...options } = {}) {
 
   let response
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${import.meta.env.VITE_API_URL || ''}/api${path}`, {
       ...options,
       headers,
       body: JSON.stringify(body),
