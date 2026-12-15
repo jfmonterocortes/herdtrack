@@ -9,6 +9,26 @@ HerdTrack is a React + Express web app that helps small farms track their herd: 
 
 The API runs on Azure App Service (Node 22) and the website on Azure Static Web Apps. The API needs `DATABASE_URL`, `JWT_SECRET` and `CORS_ORIGIN` in its app settings. The website is built with `VITE_API_URL` set to the API address.
 
+## Command line app (`/cli`)
+
+A small terminal app that uses the same API as the website. It needs Node 22 or newer and has no packages to install.
+
+```
+cd cli
+node herdtrack.js login juan@herdtrack.demo
+node herdtrack.js dashboard
+node herdtrack.js herd --species Cattle
+node herdtrack.js animal C-101
+node herdtrack.js weigh C-101 520 kg
+node herdtrack.js health overdue
+```
+
+It talks to the live API by default. Set `HERDTRACK_API=http://localhost:3000` to use a local server. The login is saved in `~/.herdtrack.json`.
+
+## Test and deploy pipeline
+
+`.github/workflows/ci-deploy.yml` runs on every pull request and every push to `main`: it installs and tests the server, builds the website and checks the command line app. When `main` changes it also deploys the API to App Service and the website to Static Web Apps.
+
 ## Team
 
 | Member | Area |
