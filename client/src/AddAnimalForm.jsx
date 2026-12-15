@@ -17,8 +17,16 @@ const EMPTY = {
 
 const DEFAULT_SPECIES = ['Cattle', 'Goat', 'Sheep', 'Pig', 'Horse']
 
-export default function AddAnimalForm({ api, speciesList = [], onClose, onCreated }) {
-  const [form, setForm] = useState(EMPTY)
+export default function AddAnimalForm({ api, animal = null, speciesList = [], onClose, onCreated, onUpdated }) {
+  const [form, setForm] = useState(() => animal ? {
+    name: animal.name,
+    tagNumber: animal.tagNumber,
+    species: animal.species,
+    sex: animal.sex,
+    breed: animal.breed || '',
+    birthDate: animal.birthDate?.slice(0, 10) || '',
+    status: animal.status,
+  } : EMPTY)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -27,11 +35,11 @@ export default function AddAnimalForm({ api, speciesList = [], onClose, onCreate
 
   useEffect(() => {
     function onKey(e) {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape' && !saving) onClose()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, saving])
 
   function change(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -39,6 +47,7 @@ export default function AddAnimalForm({ api, speciesList = [], onClose, onCreate
 
   async function submit(e) {
     e.preventDefault()
+    if (saving) return
     setError('')
 
     if (!form.name.trim() || !form.tagNumber.trim() || !form.species.trim() || !form.sex) {
@@ -46,17 +55,27 @@ export default function AddAnimalForm({ api, speciesList = [], onClose, onCreate
       return
     }
 
+    if (form.birthDate && form.birthDate > today) {
+      setError('Birth date cannot be in the future.')
+      return
+    }
+
     setSaving(true)
     try {
-      const animal = await api.create({
+      const data = {
         name: form.name,
         tagNumber: form.tagNumber,
         species: form.species,
         sex: form.sex,
         breed: form.breed || null,
         birthDate: form.birthDate || null,
-      })
-      onCreated(animal)
+      }
+      if (animal) {
+        data.status = form.status
+        onUpdated(await api.update(animal.id, data))
+      } else {
+        onCreated(await api.create(data))
+      }
     } catch (err) {
       setError(err.message)
       setSaving(false)
@@ -64,19 +83,19 @@ export default function AddAnimalForm({ api, speciesList = [], onClose, onCreate
   }
 
   return (
-    <div className="herd-backdrop" onClick={onClose}>
+    <div className="herd-backdrop" onClick={() => { if (!saving) onClose() }}>
       <form
         className="herd-modal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="add-animal-title"
+        aria-labelledby="animal-form-title"
         onClick={(e) => e.stopPropagation()}
         onSubmit={submit}
         noValidate
       >
         <div className="herd-modal-header">
-          <h2 id="add-animal-title">Add animal</h2>
-          <button type="button" className="herd-close" onClick={onClose} aria-label="Close">
+          <h2 id="animal-form-title">{animal ? 'Edit animal' : 'Add animal'}</h2>
+          <button type="button" className="herd-close" onClick={onClose} disabled={saving} aria-label="Close">
             ×
           </button>
         </div>
@@ -87,7 +106,7 @@ export default function AddAnimalForm({ api, speciesList = [], onClose, onCreate
           </p>
         )}
 
-        <div className="herd-form-grid">
+        <fieldset className="herd-form-grid" disabled={saving}>
           <div className="field">
             <label htmlFor="animal-name">Name *</label>
             <input id="animal-name" name="name" value={form.name} onChange={change} placeholder="Lola" autoFocus />
@@ -140,14 +159,24 @@ export default function AddAnimalForm({ api, speciesList = [], onClose, onCreate
               max={today}
             />
           </div>
-        </div>
+          {animal && (
+            <div className="field">
+              <label htmlFor="animal-status">Status</label>
+              <select id="animal-status" name="status" value={form.status} onChange={change}>
+                <option value="ACTIVE">Active</option>
+                <option value="SOLD">Sold</option>
+                <option value="DECEASED">Deceased</option>
+              </select>
+            </div>
+          )}
+        </fieldset>
 
         <div className="herd-modal-actions">
-          <button type="button" className="btn herd-secondary" onClick={onClose}>
+          <button type="button" className="btn herd-secondary" onClick={onClose} disabled={saving}>
             Cancel
           </button>
           <button type="submit" className="btn primary-button" disabled={saving}>
-            {saving ? 'Saving…' : 'Add animal'}
+            {saving ? 'Saving…' : animal ? 'Save changes' : 'Add animal'}
           </button>
         </div>
       </form>
