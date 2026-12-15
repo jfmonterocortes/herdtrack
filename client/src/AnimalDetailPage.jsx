@@ -85,32 +85,34 @@ export default function AnimalDetailPage() {
       )}
 
       <Link className="back-link" to="/herd">Back to herd</Link>
-      <div className="herd-header">
+      <div className="herd-header animal-header">
         <div>
-          <h1>{animal.name}</h1>
+          <div className="animal-title">
+            <h1>{animal.name}</h1>
+            <span className={'herd-badge herd-badge-' + animal.status.toLowerCase()}>
+              {STATUS_LABELS[animal.status]}
+            </span>
+          </div>
           <p className="intro">
             Tag <span className="herd-tag">{animal.tagNumber}</span> · {animal.species}
             {animal.breed ? ' · ' + animal.breed : ''} · {animal.sex === 'FEMALE' ? 'Female' : 'Male'}
             {animal.birthDate ? ' · Born ' + formatDate(animal.birthDate) : ''}
           </p>
         </div>
-        <span className={'herd-badge herd-badge-' + animal.status.toLowerCase()}>
-          {STATUS_LABELS[animal.status]}
-        </span>
-      </div>
-
-      <div className="d-flex flex-wrap gap-2 mb-3">
         <button className="btn herd-secondary" type="button" disabled={deleting} onClick={() => setShowEdit(true)}>
           Edit animal
         </button>
-        <button className="btn btn-outline-danger" type="button" disabled={deleting} onClick={remove}>
-          {deleting ? 'Deleting…' : 'Delete animal'}
-        </button>
       </div>
-      {deleteError && <p className="herd-alert" role="alert">{deleteError}</p>}
 
       <WeightsSection animalId={animal.id} animalName={animal.name} />
       <HealthSection animalId={animal.id} animalName={animal.name} />
+
+      <div className="animal-delete">
+        {deleteError && <p className="herd-alert" role="alert">{deleteError}</p>}
+        <button className="btn animal-delete-button" type="button" disabled={deleting} onClick={remove}>
+          {deleting ? 'Deleting…' : 'Delete animal'}
+        </button>
+      </div>
     </>
   )
 }

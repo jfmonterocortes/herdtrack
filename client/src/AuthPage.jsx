@@ -68,7 +68,11 @@ class AuthForm extends Component {
     const pendingLabel = registering ? 'Creating account…' : 'Signing in…'
 
     return (
-      <main className="container auth-main px-0">
+      <main className="container auth-main auth-split px-0">
+        <div className="auth-welcome">
+          <p className="auth-welcome-brand">HerdTrack</p>
+          <p>Track your herd, weights, and treatments.</p>
+        </div>
         <section className="card auth-card" aria-labelledby="auth-title">
           <h1 id="auth-title">{registering ? 'Create your account' : 'Sign in'}</h1>
           <p className="intro">

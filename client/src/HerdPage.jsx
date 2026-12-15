@@ -97,7 +97,7 @@ export default function HerdPage() {
         </button>
       </div>
 
-      <div className="herd-toolbar" role="search">
+      <div className="herd-toolbar herd-list-toolbar" role="search">
         <input
           className="herd-search"
           type="search"
@@ -167,7 +167,7 @@ export default function HerdPage() {
           )}
         </div>
       ) : (
-        <div className="herd-table-wrap">
+        <div className="herd-table-wrap herd-list-table">
           <table className="herd-table">
             <thead>
               <tr>

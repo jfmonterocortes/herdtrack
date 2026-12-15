@@ -27,10 +27,10 @@ export default function DashboardPage() {
 
   return (
     <>
-      <div className="herd-header">
+      <div className="herd-header dashboard-heading">
         <div>
-          <h1>{user.farmName || 'Farm dashboard'}</h1>
-          <p className="intro">{user.email}</p>
+          <h1>Dashboard</h1>
+          <p className="intro">{user.farmName || 'Your farm'} · {user.email}</p>
         </div>
         <nav className="d-flex gap-2" aria-label="Farm shortcuts">
           <Link className="btn primary-button" to="/herd">View herd</Link>
@@ -49,7 +49,7 @@ export default function DashboardPage() {
         <p className="card card-body empty-state" role="status">Loading dashboard…</p>
       ) : (
         <>
-          <div className="row row-cols-1 row-cols-sm-3 g-3">
+          <div className="row row-cols-1 row-cols-md-3 g-3 dashboard-metrics">
             <div className="col">
               <Link className="card card-body dashboard-link h-100" to="/herd">
                 <h2>Total animals</h2>
@@ -59,21 +59,22 @@ export default function DashboardPage() {
             <div className="col">
               <Link className="card card-body dashboard-link h-100" to="/health">
                 <h2>Upcoming health events</h2>
-                <span>Next 30 days</span>
                 <strong className="fs-2">{dashboard.upcomingHealthEvents}</strong>
+                <span>Next 30 days</span>
               </Link>
             </div>
             <div className="col">
-              <Link className="card card-body dashboard-link h-100" to="/health">
+              <Link className="card card-body dashboard-link dashboard-overdue h-100" to="/health">
                 <h2>Overdue health events</h2>
                 <strong className="fs-2">{dashboard.overdueHealthEvents}</strong>
+                <span className="dashboard-card-action">View Health</span>
               </Link>
             </div>
           </div>
 
           <div className="row row-cols-1 row-cols-md-2 g-3 mt-1">
             <section className="col" aria-labelledby="species-title">
-              <div className="card card-body h-100">
+              <div className="card card-body dashboard-section h-100">
                 <h2 className="h5 mb-3" id="species-title">Animals by species</h2>
                 {dashboard.animalsBySpecies.length === 0 ? (
                   <p>No animals added yet.</p>
@@ -89,7 +90,7 @@ export default function DashboardPage() {
               </div>
             </section>
             <section className="col" aria-labelledby="status-title">
-              <div className="card card-body h-100">
+              <div className="card card-body dashboard-section h-100">
                 <h2 className="h5 mb-3" id="status-title">Animals by status</h2>
                 <ul className="list-group list-group-flush">
                   {Object.entries(STATUS_LABELS).map(([status, label]) => (
@@ -103,7 +104,7 @@ export default function DashboardPage() {
             </section>
           </div>
 
-          <section className="card card-body mt-3" aria-labelledby="activity-title">
+          <section className="card card-body dashboard-section mt-3" aria-labelledby="activity-title">
             <h2 className="h5 mb-3" id="activity-title">Recent activity</h2>
             {dashboard.recentActivity.length === 0 ? (
               <p>No activity yet.</p>

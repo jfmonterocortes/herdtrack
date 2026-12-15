@@ -1,15 +1,21 @@
 :root {
   --bs-body-font-family: "Open Sans Variable", system-ui, sans-serif;
-  --bs-body-color: #163340;
-  --bs-body-bg: #fff;
+  --bs-body-color: #25352b;
+  --bs-body-bg: #f6f7f1;
   font-synthesis: none;
-  --sky: #a7e8f5;
-  --sky-button: #80d9ed;
-  --sky-hover: #68cce4;
-  --link: #145c78;
-  --muted: #485e66;
-  --border: #cad9dd;
-  --button-border: #365b6d;
+  --header-surface: #dfe9d9;
+  --accent: #285b40;
+  --accent-hover: #1d4732;
+  --soft-hover: #cbdcc6;
+  --tint: #edf3e9;
+  --subtle: #f5f8f2;
+  --link: #24583e;
+  --bs-link-color: var(--link);
+  --bs-link-hover-color: var(--accent-hover);
+  --input-border: #758775;
+  --muted: #4d6051;
+  --border: #d0dcd0;
+  --button-border: #4f6b56;
   --surface: #fff;
 }
 
@@ -31,7 +37,7 @@ button {
 .btn:focus-visible,
 .form-control:focus-visible,
 .nav-link:focus-visible {
-  outline: 3px solid #177494;
+  outline: 3px solid #326f51;
   outline-offset: 3px;
   box-shadow: none;
 }
@@ -51,7 +57,7 @@ h1 {
 }
 
 .site-header {
-  background: var(--sky);
+  background: var(--header-surface);
 }
 
 .header-inner,
@@ -82,7 +88,7 @@ h1 {
 
 .main-nav a:hover,
 .main-nav a.active {
-  background: var(--sky-hover);
+  background: var(--soft-hover);
 }
 
 .sign-out,
@@ -103,7 +109,7 @@ h1 {
 }
 
 .sign-out:hover {
-  background: var(--sky-hover);
+  background: var(--soft-hover);
 }
 
 .skip-link {
@@ -128,7 +134,7 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.9rem;
-  box-shadow: 0 12px 30px #1633400d;
+  box-shadow: 0 12px 30px #2431270d;
 }
 
 .intro {
@@ -157,17 +163,19 @@ h1 {
   padding: 0.65rem 0.75rem;
   color: inherit;
   background: white;
-  border: 1px solid #778f9a;
+  border: 1px solid var(--input-border);
   border-radius: 0.4rem;
 }
 
 .primary-button {
-  --bs-btn-bg: var(--sky-button);
-  --bs-btn-hover-bg: var(--sky-hover);
-  --bs-btn-hover-color: var(--bs-body-color);
-  --bs-btn-active-bg: var(--sky-hover);
-  --bs-btn-active-color: var(--bs-body-color);
-  --bs-btn-disabled-bg: var(--sky-button);
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-color: #fff;
   min-height: 2.8rem;
   padding: 0.65rem 1rem;
   border-radius: 0.4rem;
@@ -249,5 +257,195 @@ h1 {
     order: 1;
     width: 100%;
     margin-left: -0.75rem;
+  }
+}
+
+.auth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  width: min(100% - 2rem, 56rem);
+  margin: clamp(1.5rem, 7vh, 4.5rem) auto 3rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  box-shadow: 0 12px 30px #24312714;
+}
+
+.auth-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 29rem;
+  padding: clamp(1.5rem, 4vw, 2.65rem);
+  color: #fff;
+  background: linear-gradient(180deg, #172a20ec, #172a2070 44%, #172a200d 70%, #172a20c7),
+    url('./pasture.jpg') center 58% / cover no-repeat #355943;
+}
+
+.auth-welcome-brand {
+  font-size: clamp(1.85rem, 4vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.auth-split .auth-card {
+  align-self: center;
+  padding: clamp(1.35rem, 5vw, 3rem);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 44rem) {
+  .auth-split {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100% - 2rem, 30rem);
+  }
+
+  .auth-welcome {
+    display: none;
+  }
+}
+
+.site-header {
+  color: #fff;
+  background: #3b5b45;
+}
+
+.site-header .brand:hover,
+.site-header .brand:focus-visible {
+  color: #fff;
+}
+
+.site-header .main-nav a:hover,
+.site-header .main-nav a.active,
+.site-header .sign-out:hover {
+  color: var(--bs-body-color);
+  background: var(--soft-hover);
+}
+
+.site-header .sign-out {
+  color: #fff;
+  border-color: #a7bca8;
+}
+
+.site-header :focus-visible {
+  outline-color: #e4efe0;
+}
+
+.dashboard-heading nav {
+  flex-wrap: wrap;
+}
+
+.dashboard-metrics .dashboard-link {
+  color: var(--bs-body-color);
+  border-color: var(--border);
+}
+
+.dashboard-metrics .dashboard-link:hover {
+  border-color: var(--accent);
+}
+
+.dashboard-metrics .dashboard-link h2 {
+  font-size: 1.05rem;
+}
+
+.dashboard-metrics .dashboard-link strong {
+  margin-block: auto 0.15rem;
+  color: var(--accent);
+}
+
+.dashboard-metrics .dashboard-overdue {
+  background: #fbe9eb;
+  border-color: #f1c3c8;
+}
+
+.dashboard-metrics .dashboard-overdue h2,
+.dashboard-metrics .dashboard-overdue strong {
+  color: #842029;
+}
+
+.dashboard-metrics .dashboard-card-action {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.dashboard-section {
+  overflow: hidden;
+  padding: 0;
+  border-color: var(--border);
+}
+
+.dashboard-section h2 {
+  margin: 0 !important;
+  padding: 0.8rem 1rem;
+  color: var(--bs-body-color);
+  background: var(--tint);
+}
+
+.dashboard-section .list-group-item,
+.dashboard-section > p {
+  padding: 0.65rem 1rem;
+}
+
+.dashboard-section .list-group-item {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.dashboard-section time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.herd-list-toolbar {
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+}
+
+.herd-list-table .herd-name {
+  text-decoration: underline;
+}
+
+.animal-header {
+  align-items: center;
+}
+
+.animal-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.animal-delete {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.animal-delete-button {
+  padding-left: 0;
+  color: #a3242f;
+  text-decoration: underline;
+}
+
+.animal-delete-button:hover,
+.animal-delete-button:focus-visible {
+  color: #7a1a23;
+}
+
+@media (max-width: 36rem) {
+  .herd-list-toolbar .herd-search {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .herd-list-toolbar select {
+    flex: 1 1 8rem;
+    min-width: 0;
   }
 }

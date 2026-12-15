@@ -140,7 +140,7 @@ export default function WeightsSection({ animalId, animalName }) {
             ) : (
               <ResponsiveContainer width="100%" height={280}>
                 <LineChart data={chartData} margin={{ top: 10, right: 20, bottom: 0, left: 0 }}>
-                  <CartesianGrid stroke="#e3eef1" vertical={false} />
+                  <CartesianGrid stroke="#e0e9de" vertical={false} />
                   <XAxis
                     dataKey="time"
                     type="number"
@@ -163,9 +163,9 @@ export default function WeightsSection({ animalId, animalName }) {
                   <Line
                     type="monotone"
                     dataKey="weight"
-                    stroke="#145c78"
+                    stroke="#285b40"
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: '#145c78' }}
+                    dot={{ r: 4, fill: '#285b40' }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>
