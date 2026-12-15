@@ -1,6 +1,7 @@
 import { startTransition } from 'react'
 import HerdPage from './HerdPage'
 import AnimalDetailPage from './AnimalDetailPage'
+import HealthPage from './HealthPage'
 import {
   Link,
   NavLink,
@@ -162,7 +163,7 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/herd" element={<HerdPage />} />
         <Route path="/herd/:animalId" element={<AnimalDetailPage />} />
-        <Route path="/health" element={<PlaceholderPage title="Health" message="Health events are coming soon." />} />
+        <Route path="/health" element={<HealthPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" message="Use the navigation to return to HerdTrack." />} />
       </Route>
     </Routes>

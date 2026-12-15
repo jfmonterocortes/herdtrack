@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { useAuth } from './auth'
 import { animalsApi } from './animalsApi'
 import WeightsSection from './WeightsSection'
+import HealthSection from './HealthSection'
 import { formatDate } from './weightsApi'
 import './herd.css'
 
@@ -65,6 +66,7 @@ export default function AnimalDetailPage() {
       </div>
 
       <WeightsSection animalId={animal.id} animalName={animal.name} />
+      <HealthSection animalId={animal.id} animalName={animal.name} />
     </>
   )
 }
