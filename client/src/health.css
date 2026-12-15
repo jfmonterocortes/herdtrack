@@ -22,8 +22,8 @@
   gap: 0.5rem 0.9rem;
   margin-bottom: 1.25rem;
   padding: 0.9rem 1.2rem;
-  background: #eef8fb;
-  border: 1px solid #b9e1ec;
+  background: var(--tint);
+  border: 1px solid var(--border);
   border-radius: 0.65rem;
 }
 
@@ -63,8 +63,8 @@
 }
 
 .health-type-vet_visit {
-  background: #ddf1f7;
-  color: #145c78;
+  background: var(--tint);
+  color: var(--link);
 }
 
 .health-type-treatment {
@@ -78,8 +78,8 @@
 }
 
 .health-type-other {
-  background: #ebeeef;
-  color: #485e66;
+  background: #e8ebe7;
+  color: var(--muted);
 }
 
 .health-description {
@@ -149,7 +149,7 @@
   padding: 0.45rem 0.75rem;
   color: inherit;
   background-color: white;
-  border: 1px solid #778f9a;
+  border: 1px solid var(--input-border);
   border-radius: 0.4rem;
   font: inherit;
 }
@@ -162,7 +162,7 @@
   margin-bottom: 1rem;
   padding: 0.7rem 0.9rem;
   color: var(--muted);
-  background: #eef8fb;
+  background: var(--tint);
   border-radius: 0.4rem;
   font-size: 0.9rem;
 }

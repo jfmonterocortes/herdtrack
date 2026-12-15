@@ -27,7 +27,7 @@
   padding: 0.55rem 0.75rem;
   color: inherit;
   background-color: white;
-  border: 1px solid #778f9a;
+  border: 1px solid var(--input-border);
   border-radius: 0.4rem;
   font: inherit;
 }
@@ -47,7 +47,7 @@
 }
 
 .herd-secondary:hover {
-  background: #eef8fb;
+  background: var(--tint);
 }
 
 .herd-table-wrap {
@@ -70,7 +70,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
-  background: #f3fafc;
+  background: var(--tint);
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
@@ -86,7 +86,7 @@
 }
 
 .herd-table tbody tr:hover {
-  background: #f7fcfd;
+  background: var(--subtle);
 }
 
 .herd-name {
@@ -112,13 +112,13 @@
 }
 
 .herd-badge-sold {
-  background: #ddf1f7;
-  color: #145c78;
+  background: #eee8d6;
+  color: #695021;
 }
 
 .herd-badge-deceased {
-  background: #ebeeef;
-  color: #485e66;
+  background: #e8ebe7;
+  color: var(--muted);
 }
 
 .herd-empty {
@@ -145,7 +145,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: #16334073;
+  background: #24312773;
 }
 
 .herd-modal {
@@ -155,7 +155,7 @@
   padding: clamp(1.25rem, 4vw, 2rem);
   background: var(--surface);
   border-radius: 0.9rem;
-  box-shadow: 0 20px 50px #16334033;
+  box-shadow: 0 20px 50px #24312733;
 }
 
 .herd-modal-header {
@@ -182,7 +182,7 @@
 }
 
 .herd-close:hover {
-  background: #eef8fb;
+  background: var(--tint);
 }
 
 .herd-form-grid {
